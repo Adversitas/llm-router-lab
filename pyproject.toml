@@ -1,0 +1,33 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "routerlab"
+version = "0.1.0"
+description = "Measured LLM routing: when can a small local model answer, and when must a request go to a larger one? Cascades and pre-routers over Qwen2.5 0.5B/1.5B/3B on MMLU."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dependencies = ["numpy>=1.24", "pandas>=2.0", "scikit-learn>=1.3"]
+
+[project.optional-dependencies]
+models = ["torch>=2.2", "transformers>=4.45", "pyarrow>=14", "datasets>=2.18", "matplotlib>=3.7"]
+dev = ["pytest>=8.0", "ruff>=0.5"]
+
+[project.scripts]
+routerlab = "routerlab.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/routerlab"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
